@@ -48,6 +48,138 @@
       border-radius: 9999px;
     }
   </style>
+  <!-- Mobile-friendly layout (added Dec 20, 2026). Desktop (>=768px) is unchanged. -->
+  <style id="mobileStyles">
+    html { -webkit-text-size-adjust: 100%; }
+    .mobile-only { display: none !important; }
+    @media (max-width: 767px) {
+      .mobile-only { display: flex !important; }
+      html, body { overflow-x: clip; max-width: 100%; }
+      body { overflow-x: hidden; }
+
+      /* Header: not sticky on phones so content gets the screen; compact */
+      header.sticky { position: static !important; }
+      header > div { padding-top: 12px !important; padding-bottom: 8px !important; }
+      header h1 { font-size: 1.2rem !important; line-height: 1.3; }
+      header .flex.flex-wrap.items-center.gap-2 > button { flex: 1 1 calc(50% - 4px); min-height: 42px; justify-content: center; }
+
+      /* Tabs: smooth sideways swipe, bigger tap targets */
+      nav[aria-label="Dashboard sections"] {
+        overflow-x: auto; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity;
+        scrollbar-width: none; margin-left: -16px; margin-right: -16px; padding-left: 16px; padding-right: 16px;
+        padding-bottom: 4px; margin-top: 12px !important;
+      }
+      nav[aria-label="Dashboard sections"]::-webkit-scrollbar { display: none; }
+      .tab-btn { min-height: 40px; padding: 8px 14px !important; scroll-snap-align: start; background-color: rgba(255,255,255,0.06); }
+      .tab-btn.active { background-color: #ffffff !important; color: #0f172a !important; font-weight: 700; }
+
+      main { padding-left: 12px !important; padding-right: 12px !important; padding-top: 14px !important; }
+
+      /* KPI cards a bit tighter */
+      section[aria-label="Key metrics"] > div, #view-jobs > div:first-child > div { padding: 12px !important; }
+
+      /* Touch targets & no iOS zoom on focus (16px inputs) */
+      input[type="text"], input[type="url"], input:not([type]), select, textarea { font-size: 16px !important; min-height: 44px; }
+      .role-chip { min-height: 38px; padding: 7px 12px !important; }
+      label:has(input[type="checkbox"]) { min-height: 42px; padding: 8px 12px !important; flex: 1 1 100%; }
+      label:has(input[type="checkbox"]) input { width: 18px; height: 18px; }
+      #filterFunction, #filterLevel, #filterAvailability { flex: 1 1 100%; width: 100%; }
+      #btnResetFilters { min-height: 40px; padding: 6px 4px; }
+
+      /* Cards and panels: slightly less padding */
+      #view-moves > div, #view-analytics .shadow-sm, #view-jobs .shadow-sm, #view-sources > div { padding: 14px !important; }
+
+      /* ---- Directory table -> cards ---- */
+      #view-directory .overflow-x-auto { overflow: visible !important; }
+      #view-directory table, #view-directory tbody { display: block; width: 100%; }
+      #view-directory thead { display: none; }
+      #execTableBody tr[data-exec-id] {
+        display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 2px;
+        padding: 12px 12px 12px 4px; border-bottom: 1px solid #f1f5f9;
+      }
+      #execTableBody tr[data-exec-id] > td { display: block; padding: 2px 4px !important; text-align: left !important; white-space: normal !important; min-width: 0; }
+      #execTableBody tr[data-exec-id] > td:nth-child(1) { grid-column: 1; grid-row: 1 / span 4; padding-top: 4px !important; }
+      #execTableBody tr[data-exec-id] > td:nth-child(1) button { font-size: 24px !important; padding: 6px; min-width: 40px; min-height: 40px; }
+      #execTableBody tr[data-exec-id] > td:nth-child(n+2) { grid-column: 2; }
+      #execTableBody tr[data-exec-id] > td:nth-child(2) .font-semibold { font-size: 16px; }
+      #execTableBody tr[data-exec-id] > td:nth-child(4) { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding-top: 6px !important; }
+      #execTableBody tr[data-exec-id] > td:nth-child(4) > div { margin-top: 0 !important; }
+      #execTableBody tr[data-exec-id] > td:nth-child(5) { padding-top: 8px !important; }
+      #execTableBody tr[data-exec-id] > td:nth-child(5) > div { flex-direction: row !important; flex-wrap: wrap; align-items: center !important; justify-content: flex-start; gap: 8px !important; }
+      #execTableBody tr[data-exec-id] > td:nth-child(5) a { min-height: 38px; padding: 8px 12px !important; font-size: 12px !important; display: inline-flex; align-items: center; }
+      #execTableBody tr[data-exec-id] > td:nth-child(5) a:last-child { border: 1px solid #a7f3d0; border-radius: 6px; background: #ecfdf5; }
+
+      /* ---- Competitor jobs table -> cards ---- */
+      #view-jobs .overflow-x-auto { overflow: visible !important; }
+      #view-jobs table, #view-jobs tbody { display: block; width: 100%; }
+      #view-jobs thead { display: none; }
+      #view-jobs tbody tr { display: block; padding: 12px; border-bottom: 1px solid #f1f5f9; }
+      #view-jobs tbody td { display: block; padding: 2px 0 !important; text-align: left !important; white-space: normal !important; }
+      #view-jobs tbody td[colspan] { text-align: center !important; }
+      #jobsTableBody td:nth-child(1) .font-semibold { font-size: 15px; }
+      #jobsTableBody td:nth-child(2) { padding-top: 6px !important; }
+      #jobsTableBody td:nth-child(3), #jobsTableBody td:nth-child(4) { display: inline-block; vertical-align: top; padding-top: 4px !important; }
+      #jobsTableBody td:nth-child(3) { margin-right: 14px; }
+      #jobsTableBody td:nth-child(5) { padding-top: 10px !important; }
+      #jobsTableBody td:nth-child(5) > div { flex-direction: row !important; flex-wrap: wrap; align-items: center !important; justify-content: flex-start; gap: 8px !important; }
+      #jobsTableBody td:nth-child(5) a { min-height: 38px; padding: 8px 12px !important; font-size: 12px !important; }
+      #salaryBenchBody td:nth-child(1) { font-size: 15px; }
+      #salaryBenchBody td:nth-child(3) { font-weight: 700; color: #047857; padding-top: 4px !important; }
+      #salaryBenchBody td:nth-child(4) a { display: inline-flex; align-items: center; min-height: 36px; }
+
+      /* ---- Sources table -> cards ---- */
+      #view-sources .overflow-x-auto { overflow: visible !important; }
+      #view-sources table, #sourcesTableBody { display: block; width: 100%; }
+      #view-sources thead { display: none; }
+      #sourcesTableBody tr { display: block; padding: 10px 4px; border-bottom: 1px solid #f1f5f9; }
+      #sourcesTableBody td { display: block; padding: 2px 0 !important; white-space: normal !important; }
+      #sourcesTableBody td:nth-child(1) { font-size: 15px; }
+      #sourcesTableBody td:nth-child(3) { font-size: 11px; }
+      #sourcesTableBody td:nth-child(3)::before { content: "Source date: "; }
+      #sourcesTableBody td:nth-child(4) { padding-top: 4px !important; }
+      #sourcesTableBody td:nth-child(4) a { display: inline-flex; align-items: center; min-height: 34px; padding: 4px 0; }
+
+      /* ---- Transitions cards: actions on the left, easy to tap ---- */
+      #movesTimeline .flex.sm\:flex-col.items-end { align-items: center !important; justify-content: flex-start; }
+      #movesTimeline [data-jump-id] { min-height: 40px; padding: 8px 14px !important; }
+      #movesTimeline a { min-height: 40px; display: inline-flex; align-items: center; }
+
+      /* ---- Charts: taller so labels stay readable ---- */
+      #view-analytics .relative.h-72 { height: 300px !important; }
+      #view-jobs .relative.h-64 { height: 320px !important; }
+
+      /* ---- Detail panel becomes a bottom sheet on phones ---- */
+      #detailPanel {
+        display: none; position: fixed !important; left: 0; right: 0; bottom: 0; top: auto;
+        z-index: 60; max-height: 88vh; max-height: 88dvh; overflow-y: auto; -webkit-overflow-scrolling: touch;
+        border-radius: 18px 18px 0 0 !important; padding: 14px 16px calc(20px + env(safe-area-inset-bottom)) !important;
+        box-shadow: 0 -10px 30px rgba(15,23,42,0.25);
+      }
+      body.mobile-detail-open #detailPanel { display: block; }
+      body.mobile-detail-open { overflow: hidden; }
+      #detailBackdrop { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.55); z-index: 55; }
+      body.mobile-detail-open #detailBackdrop { display: block; }
+      .sheet-head { display: flex !important; align-items: center; justify-content: space-between; margin: -4px 0 8px; }
+      .sheet-head .sheet-grip { width: 40px; height: 4px; border-radius: 9999px; background: #cbd5e1; margin-left: 40px; }
+      #detailCloseMobile { width: 40px; height: 40px; border-radius: 9999px; background: #f1f5f9; color: #334155; font-size: 22px; line-height: 1; align-items: center; justify-content: center; }
+      #detailPanel select { max-width: 100%; }
+      #detailPanel .flex.items-center.justify-between { flex-wrap: wrap; gap: 6px; }
+      #detailPanel .flex.items-center.justify-between > select { flex: 1 1 100%; width: 100%; }
+      #detailPanel a, #detailPanel button { min-height: 38px; }
+      #detailPanel .flex.gap-1\.5 { flex-wrap: wrap; }
+      #detailPanel .flex.gap-1\.5 > select, #detailPanel .flex.gap-1\.5 > input { flex: 1 1 100%; }
+      #detailPanel .flex.gap-1\.5 > a, #detailPanel .flex.gap-1\.5 > button { flex: 1 1 auto; justify-content: center; display: inline-flex; align-items: center; }
+
+      /* ---- Modals fit the phone screen ---- */
+      #modalAddExec, #modalImport { padding: 8px !important; align-items: flex-end !important; }
+      #modalAddExec > div, #modalImport > div { max-height: 92vh !important; max-height: 92dvh !important; padding: 16px !important; border-radius: 16px !important; }
+      #modalAddExec button, #modalImport button { min-height: 40px; }
+      #toast { left: 12px; right: 12px; bottom: 12px; text-align: center; }
+    }
+    @media (min-width: 768px) {
+      #detailBackdrop, .sheet-head { display: none !important; }
+    }
+  </style>
 </head>
 <body class="min-h-screen antialiased">
   <!-- Top Header -->
@@ -59,7 +191,7 @@
             <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
               THAILAND FMCG &amp; F&amp;B
             </span>
-            <span class="text-xs text-slate-400">Verified Public Sources · Updated Dec 2026</span>
+            <span class="text-xs text-slate-400">Verified Public Sources · <span id="lastUpdated" data-last-updated="2026-12-20">Last updated: Dec 20, 2026</span></span>
           </div>
           <h1 class="text-xl sm:text-2xl font-bold tracking-tight mt-1">
             Thailand F&amp;B &amp; FMCG Executive Tracker
@@ -303,6 +435,7 @@
 
         <!-- Right Detail Inspector -->
         <aside id="detailPanel" class="lg:col-span-4 bg-white rounded-xl border border-slate-200 shadow-sm p-5 lg:sticky lg:top-36 space-y-4">
+          <div class="sheet-head mobile-only"><span class="sheet-grip" aria-hidden="true"></span><button id="detailCloseMobile" type="button" aria-label="Close profile">&times;</button></div>
           <div id="detailContent"></div>
         </aside>
       </div>
@@ -317,7 +450,7 @@
             <p class="text-xs text-slate-500 mt-0.5">Confirmed C-suite appointments, successions, and upcoming regional moves across Thailand's F&amp;B and FMCG industry.</p>
           </div>
           <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200">
-            12 Confirmed Transitions
+            <span id="movesConfirmedCount">27</span> Confirmed Transitions
           </span>
         </div>
         <div id="movesTimeline" class="space-y-3"></div>
@@ -713,6 +846,8 @@
       </div>
     </div>
   </div>
+
+  <div id="detailBackdrop" aria-hidden="true"></div>
 
   <!-- Toast Notification -->
   <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg border border-slate-700"></div>
@@ -1671,7 +1806,14 @@
     }
 
     function cleanCompanyName(company) {
-      return String(company || '').replace(/\s*\([^)]*\)/g, '').replace(/\b(PCL|Co\.,?\s*Ltd\.?|Limited)\b/gi, '').trim();
+      return String(company || '')
+        .replace(/\s*\([^)]*\)/g, ' ')
+        .replace(/\bCo\.?,?\s*Ltd\.?/gi, ' ')
+        .replace(/\b(PCL|PLC|Ltd|Limited)\b\.?/gi, ' ')
+        .replace(/\s+\./g, ' ')
+        .replace(/\s{2,}/g, ' ')
+        .replace(/[\s,.]+$/, '')
+        .trim();
     }
 
     function linkedinSearchUrl(exec) {
@@ -2107,6 +2249,8 @@
         .sort((a, b) => String(b.moveDate || '').localeCompare(String(a.moveDate || '')));
 
       const container = document.getElementById('movesTimeline');
+      const movesCountEl = document.getElementById('movesConfirmedCount');
+      if (movesCountEl) movesCountEl.textContent = String(moves.length);
       container.innerHTML = moves.map((exec) => `
         <div class="p-4 rounded-xl border ${exec.moveCategory === 'pending' ? 'border-rose-200 bg-rose-50/40' : 'border-slate-200 bg-slate-50/60'} flex flex-col sm:flex-row sm:items-start justify-between gap-3">
           <div class="space-y-1">
@@ -2148,6 +2292,31 @@
       `).join('');
     }
 
+    // Mobile charts: wrap long category labels onto two lines (phones only; desktop labels unchanged)
+    function mobileChartLabel(label) {
+      const text = Array.isArray(label) ? label.join(' ') : String(label);
+      if (!window.matchMedia('(max-width: 767px)').matches || text.length <= 16) return label;
+      const words = text.split(' ');
+      const lines = [];
+      let cur = '';
+      words.forEach((w) => {
+        if (cur && (cur + ' ' + w).length > 16) { lines.push(cur); cur = w; } else { cur = cur ? cur + ' ' + w : w; }
+      });
+      if (cur) lines.push(cur);
+      return lines;
+    }
+    let mobileChartMqBound = false;
+    function bindMobileChartResize() {
+      if (mobileChartMqBound) return;
+      mobileChartMqBound = true;
+      const mq = window.matchMedia('(max-width: 767px)');
+      const onChange = () => {
+        if (state.activeTab === 'analytics') renderAnalytics();
+        if (state.activeTab === 'jobs') renderJobsCharts();
+      };
+      if (mq.addEventListener) mq.addEventListener('change', onChange); else if (mq.addListener) mq.addListener(onChange);
+    }
+
     function renderAnalytics() {
       const all = getAllExecutives();
 
@@ -2179,7 +2348,7 @@
           responsive: true,
           maintainAspectRatio: false,
           plugins: { legend: { display: false } },
-          scales: { x: { beginAtZero: true, ticks: { precision: 0 } } }
+          scales: { x: { beginAtZero: true, ticks: { precision: 0 } }, y: { ticks: { autoSkip: false, callback: function (v) { return mobileChartLabel(this.getLabelForValue(v)); } } } }
         }
       });
 
@@ -2327,7 +2496,7 @@
             responsive: true,
             maintainAspectRatio: false,
             plugins: { legend: { display: false } },
-            scales: { x: { beginAtZero: true, ticks: { stepSize: 1 } } }
+            scales: { x: { beginAtZero: true, ticks: { stepSize: 1 } }, y: { ticks: { autoSkip: false, callback: function (v) { return mobileChartLabel(this.getLabelForValue(v)); } } } }
           }
         });
       }
@@ -2548,6 +2717,23 @@
       reader.readAsText(file);
     }
 
+
+    // Mobile: show the executive detail panel as a bottom sheet (phones only)
+    function isMobileView() { return window.matchMedia('(max-width: 767px)').matches; }
+    function openMobileDetail() {
+      if (!isMobileView()) return;
+      const panel = document.getElementById('detailPanel');
+      panel.scrollTop = 0;
+      document.body.classList.add('mobile-detail-open');
+    }
+    function closeMobileDetail() { document.body.classList.remove('mobile-detail-open'); }
+    function bindMobileDetail() {
+      document.getElementById('detailCloseMobile').addEventListener('click', closeMobileDetail);
+      document.getElementById('detailBackdrop').addEventListener('click', closeMobileDetail);
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMobileDetail(); });
+      window.addEventListener('resize', () => { if (!isMobileView()) closeMobileDetail(); });
+    }
+
     function bindEvents() {
       document.querySelectorAll('.tab-btn').forEach((btn) => {
         btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
@@ -2659,6 +2845,7 @@
           state.selectedId = row.getAttribute('data-exec-id');
           renderDirectory();
           renderDetailPanel();
+          openMobileDetail();
         }
       });
 
@@ -2669,6 +2856,7 @@
           switchTab('directory');
           renderDirectory();
           renderDetailPanel();
+          openMobileDetail();
         }
       });
 
@@ -2760,6 +2948,8 @@
     window.addEventListener('DOMContentLoaded', () => {
       loadStorage();
       bindEvents();
+      bindMobileDetail();
+      bindMobileChartResize();
       renderAll();
     });
   </script>
